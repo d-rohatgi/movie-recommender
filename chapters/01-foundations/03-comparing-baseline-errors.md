@@ -1,6 +1,6 @@
 # Chapter 1.3 — Comparing baseline prediction errors
 
-The opening segment is introduced. The evaluation helper is pending.
+The worked comparisons use synthetic held-out ratings. The evaluation helper is pending.
 
 **Prerequisites and objective.** Use averages, absolute error, and the boundary between training and held-out ratings. Compare two fitted prediction methods by averaging their absolute errors on the same held-out observations. This supplies a way to compare changes to the project's rating predictor.
 
@@ -48,3 +48,15 @@ The vertical bars mean absolute value. The summation symbol means add the error 
 The inputs identifying a prediction include its movie ID. The fitted means come from training. The held-out label enters the error calculation after the prediction is fixed.
 
 **Project connection.** MAE will help compare rating predictors under a shared evaluation protocol. It measures errors in individual ratings. Shortlist quality and both viewers' experiences will receive their own evaluations as the project develops.
+
+### Counting held-out ratings
+
+In this fresh example, the fitted movie means are 5 for A and 2 for B. The overall mean is 3. Two viewers later rate B, so it contributes two observations to the evaluation.
+
+| Viewer | Movie | Held-out rating | Movie-mean absolute error | Overall-mean absolute error |
+| --- | --- | ---: | ---: | ---: |
+| Alex | A | 4 | 1 | 1 |
+| Alex | B | 4 | 2 | 1 |
+| Sam | B | 3 | 1 | 0 |
+
+The movie-mean predictor has MAE `(1 + 2 + 1) / 3 = 4/3` rating points. The overall-mean predictor has MAE `(1 + 1 + 0) / 3 = 2/3` rating points. The predictors tie on A. Predicting 3 is closer for both ratings of B, giving the overall-mean predictor the lower MAE on these three rows.
