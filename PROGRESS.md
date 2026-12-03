@@ -14,7 +14,8 @@
 | 2026-12-01 | Chapter 1.3 — reusable mean absolute error | Implemented and tested | [Evaluation helper](src/evaluation.py), [five metric tests](tests/test_evaluation.py) |
 | 2026-12-02 | Chapter 1.3 — held-out evaluation | Compared rating error and shortlist outcomes | [Results and coverage](chapters/01-foundations/03-comparing-baseline-errors.md#rating-error-and-shortlist-evaluation) |
 | 2026-12-02 | Chapter 2.1 — movie-feature vectors | Lesson introduced | [Feature order and dimension](chapters/02-vectors/01-movie-feature-vectors.md) |
+| 2026-12-02 | Chapter 2.1 — Manhattan distance | Implemented and tested on aligned movie vectors | [Distance function](src/similarity.py), [three tests](tests/test_similarity.py) |
 
-Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All eighteen tests pass with `python3 -m unittest discover -s tests -v`.
+Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All twenty-one tests pass with `python3 -m unittest discover -s tests -v`.
 
-**Next step.** Practice encoding films in a shared feature order.
+**Next step.** Use feature distances to choose the closest movie from a set of candidates.
