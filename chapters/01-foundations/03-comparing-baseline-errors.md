@@ -1,6 +1,6 @@
 # Chapter 1.3 — Comparing baseline prediction errors
 
-The worked comparisons use synthetic held-out ratings. The evaluation helper is pending.
+The worked comparisons use synthetic held-out ratings. The evaluation helper computes MAE for paired ratings and predictions.
 
 **Prerequisites and objective.** Use averages, absolute error, and the boundary between training and held-out ratings. Compare two fitted prediction methods by averaging their absolute errors on the same held-out observations. This supplies a way to compare changes to the project's rating predictor.
 
@@ -60,3 +60,9 @@ In this fresh example, the fitted movie means are 5 for A and 2 for B. The overa
 | Sam | B | 3 | 1 | 0 |
 
 The movie-mean predictor has MAE `(1 + 2 + 1) / 3 = 4/3` rating points. The overall-mean predictor has MAE `(1 + 1 + 0) / 3 = 2/3` rating points. The predictors tie on A. Predicting 3 is closer for both ratings of B, giving the overall-mean predictor the lower MAE on these three rows.
+
+### Rating error and shortlist evaluation
+
+On a second held-out pair with ratings X = 2 and Y = 4, the same fitted movie means predict 4 and 2. The helper gives a movie-mean MAE of 2.0 rating points and an overall-mean MAE of 1.0. The overall mean wins this comparison while assigning identical scores to both films.
+
+To evaluate the first recommendation in a two-film comparison, count a hit when the delivered film matches the viewer’s known favorite. In a synthetic example with 9 hits, 3 misses, and 8 inconclusive cases, accuracy among evaluable cases is 9/12 (75%). Evaluation coverage is 12/20 (60%).
