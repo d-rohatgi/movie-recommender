@@ -1,6 +1,13 @@
+import math
 import unittest
 
-from src.similarity import dot_product, manhattan_distance, weighted_manhattan_distance
+from src.similarity import (
+    dot_product,
+    euclidean_norm,
+    manhattan_distance,
+    normalize,
+    weighted_manhattan_distance,
+)
 
 
 class ManhattanDistanceTests(unittest.TestCase):
@@ -50,6 +57,31 @@ class WeightedDistanceTests(unittest.TestCase):
             with self.subTest(vectors=vectors):
                 with self.assertRaises(ValueError):
                     weighted_manhattan_distance(*vectors)
+
+
+class VectorTests(unittest.TestCase):
+    def test_zero_length(self):
+        self.assertEqual(euclidean_norm((0, 0, 0)), 0)
+
+    def test_signed_coordinates(self):
+        self.assertAlmostEqual(euclidean_norm((2, -1, 2)), 3)
+
+    def test_fractional_length(self):
+        self.assertAlmostEqual(euclidean_norm((0.3, 0.4)), 0.5)
+
+    def test_zero_has_no_direction(self):
+        with self.assertRaises(ValueError):
+            normalize((0, 0, 0))
+
+    def test_preserves_direction(self):
+        result = normalize((-5, 12))
+        self.assertIsInstance(result, tuple)
+        self.assertEqual(len(result), 2)
+        self.assertAlmostEqual(result[0], -5 / 13)
+        self.assertAlmostEqual(result[1], 12 / 13)
+
+    def test_unit_length(self):
+        self.assertAlmostEqual(math.hypot(*normalize((1, -2, 3))), 1)
 
 
 if __name__ == "__main__":

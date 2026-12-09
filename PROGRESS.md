@@ -18,7 +18,8 @@
 | 2026-12-08 | Chapter 2.2 — dot product | Implemented and tested | [Vector operations](src/similarity.py), [tests](tests/test_similarity.py) |
 | 2026-12-08 | Chapter 2.2B — weighted Manhattan distance | Implemented and tested | [Distance function](src/similarity.py), [four tests](tests/test_similarity.py) |
 | 2026-12-09 | Chapter 2 — viewer weights | Compared two candidate films under two sets of weights | [Worked example](README.md#how-viewer-preferences-change-the-match) |
+| 2026-12-09 | Chapter 2.3 — Euclidean norm and normalization | Implemented and tested | [Vector functions](src/similarity.py), [six tests](tests/test_similarity.py) |
 
-Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All thirty tests pass with `python3 -m unittest discover -s tests -v`.
+Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All thirty-six tests pass with `python3 -m unittest discover -s tests -v`.
 
-**Next step.** Implement Euclidean length and vector normalization.
+**Next step.** Compare movie vectors using cosine similarity.

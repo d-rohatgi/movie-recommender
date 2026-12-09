@@ -1,3 +1,6 @@
+from math import sqrt
+
+
 def manhattan_distance(first, second):
     """Return the total absolute difference for two aligned, equal-length vectors."""
     sum = 0
@@ -23,3 +26,17 @@ def weighted_manhattan_distance(first, second, weights):
     absolute_diff = tuple(abs(a - b) for a, b in zip(first, second))
     dot_result = dot_product(absolute_diff, weights)
     return dot_result
+
+
+def euclidean_norm(vector):
+    """Return the Euclidean length of a numeric tuple."""
+    res_sum = dot_product(vector, vector)
+    return sqrt(res_sum)
+
+
+def normalize(vector):
+    """Return a unit tuple in the same direction. Raise ValueError for zero length."""
+    eu_norm = euclidean_norm(vector)
+    if eu_norm == 0:
+        raise ValueError("zero length")
+    return tuple(v / eu_norm for v in vector)
