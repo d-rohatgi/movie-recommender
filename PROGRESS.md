@@ -17,7 +17,8 @@
 | 2026-12-02 | Chapter 2.1 — Manhattan distance | Implemented and tested on aligned movie vectors | [Distance function](src/similarity.py), [three tests](tests/test_similarity.py) |
 | 2026-12-08 | Chapter 2.2 — dot product | Implemented and tested | [Vector operations](src/similarity.py), [tests](tests/test_similarity.py) |
 | 2026-12-08 | Chapter 2.2B — weighted Manhattan distance | Implemented and tested | [Distance function](src/similarity.py), [four tests](tests/test_similarity.py) |
+| 2026-12-09 | Chapter 2 — viewer weights | Compared two candidate films under two sets of weights | [Worked example](README.md#how-viewer-preferences-change-the-match) |
 
 Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All thirty tests pass with `python3 -m unittest discover -s tests -v`.
 
-**Next step.** Compare candidate rankings under two sets of viewer weights.
+**Next step.** Implement Euclidean length and vector normalization.
