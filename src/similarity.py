@@ -40,3 +40,8 @@ def normalize(vector):
     if eu_norm == 0:
         raise ValueError("zero length")
     return tuple(v / eu_norm for v in vector)
+
+
+def cosine_similarity(first, second):
+    """Compare two nonzero numeric tuples of equal dimension."""
+    return dot_product(normalize(first), normalize(second))

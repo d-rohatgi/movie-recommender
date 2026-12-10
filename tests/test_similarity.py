@@ -2,6 +2,7 @@ import math
 import unittest
 
 from src.similarity import (
+    cosine_similarity,
     dot_product,
     euclidean_norm,
     manhattan_distance,
@@ -82,6 +83,26 @@ class VectorTests(unittest.TestCase):
 
     def test_unit_length(self):
         self.assertAlmostEqual(math.hypot(*normalize((1, -2, 3))), 1)
+
+
+class CosineSimilarityTests(unittest.TestCase):
+    def test_positive_scaling_preserves_direction(self):
+        self.assertAlmostEqual(cosine_similarity((2, 1), (4, 2)), 1.0)
+
+    def test_orthogonal_movies(self):
+        self.assertAlmostEqual(cosine_similarity((1, 0), (0, 1)), 0.0)
+
+    def test_shared_feature(self):
+        self.assertAlmostEqual(cosine_similarity((1, 0, 1), (0, 1, 1)), 0.5)
+
+    def test_zero_vector(self):
+        for pair in [((0, 0), (1, 2)), ((1, 2), (0, 0))]:
+            with self.subTest(pair=pair), self.assertRaises(ValueError):
+                cosine_similarity(*pair)
+
+    def test_unequal_dimensions(self):
+        with self.assertRaises(ValueError):
+            cosine_similarity((1, 2), (1,))
 
 
 if __name__ == "__main__":
