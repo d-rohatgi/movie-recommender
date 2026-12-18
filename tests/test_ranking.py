@@ -76,3 +76,43 @@ class RecommendMoviesTests(unittest.TestCase):
         )
 
         self.assertEqual(result, ["D", "E"])
+
+
+class SimilarMoviesTests(unittest.TestCase):
+    def setUp(self):
+        self.favorite = (1, 0)
+        self.candidates = {
+            "Z": (1, 0),
+            "Y": (1, 0),
+            "C": (4, 3),
+            "B": (4, 3),
+            "A": (0, 1),
+        }
+
+    def shortlist(self, k):
+        return ranking.similar_movies(self.favorite, self.candidates, {"Y"}, {"Z"}, k)
+
+    def test_filters_both_histories_and_breaks_ties(self):
+        self.assertEqual(self.shortlist(2), ["B", "C"])
+
+    def test_limit_one(self):
+        self.assertEqual(self.shortlist(1), ["B"])
+
+    def test_zero_limit(self):
+        self.assertEqual(self.shortlist(0), [])
+
+    def test_large_limit(self):
+        self.assertEqual(self.shortlist(10), ["B", "C", "A"])
+
+    def test_reference_changes_ranking(self):
+        result = ranking.similar_movies((0, 1), self.candidates, {"Y"}, {"Z"}, 1)
+        self.assertEqual(result, ["A"])
+
+    def test_seen_film_outside_candidates(self):
+        result = ranking.similar_movies(self.favorite, self.candidates, {"X", "Y"}, {"Z"}, 1)
+        self.assertEqual(result, ["B"])
+
+    def test_keeps_catalog_for_next_request(self):
+        original = self.candidates.copy()
+        self.shortlist(2)
+        self.assertEqual(self.candidates, original)
