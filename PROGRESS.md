@@ -21,7 +21,8 @@
 | 2026-12-09 | Chapter 2.3 — Euclidean norm and normalization | Implemented and tested | [Vector functions](src/similarity.py), [six tests](tests/test_similarity.py) |
 | 2026-12-09 | Chapter 2.4 — cosine similarity | Implemented and tested | [Similarity function](src/similarity.py), [five tests](tests/test_similarity.py) |
 | 2026-12-18 | Chapter 2.4B — cosine shortlist | Implemented and tested | [Ranking functions](src/ranking.py), [shortlist tests](tests/test_ranking.py) |
+| 2026-12-18 | Chapter 2.5 — movie-by-viewer scores | Computed one dot product per movie and viewer | [Scoring function](src/scoring.py), [four tests](tests/test_scoring.py) |
 
-Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All 48 tests pass with `python3 -m unittest discover -s tests -v`.
+Fitting stores per-movie means and an overall mean across individual training ratings. Ranking filters films seen by either viewer, scores eligible candidates with the fitted predictor, and returns up to the requested number of IDs. Tied scores use alphabetical movie ID order. All 52 tests pass with `python3 -m unittest discover -s tests -v`.
 
-**Next step.** Represent the movie catalog as a matrix and interpret its dimensions.
+**Next step.** Compare the row-by-column calculation with NumPy matrix multiplication.
