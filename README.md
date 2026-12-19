@@ -57,10 +57,12 @@ A matches the favorite’s action level. B matches its comedy level. The weights
 
 The [evaluation helper](src/evaluation.py) measures mean absolute error (MAE) in rating points. To compare predictors, fit them on the same training data and score them on the same held-out ratings. Two predictors can have identical MAE and put different films first, so we also examine which film tops the shortlist.
 
-Run the test suite from the repository root.
+The vectorized scoring tests use NumPy. From the repository root, set up the environment and run the suite.
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ## Project notes
